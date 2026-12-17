@@ -483,6 +483,7 @@ function exportRefuKey($PARAM, mysqli $conn)
 				break;
 			case 'DERIV_DIAGNOSEEXTERNKOMBI':
 				$_diagnose = json_decode(str_replace('*','',$row['diagnoseexternkombi']));
+                if ( $_diagnose == null ) { break; }
 				$komma = '';
 				for ( $i = 0; $i < sizeof($_diagnose[0]); $i++ ) {
 					$_add = '';
